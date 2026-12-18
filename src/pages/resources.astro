@@ -1,0 +1,13 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+const topics=[
+ ["Embedded systems","Architecture, microcontrollers, peripherals and firmware structure."],
+ ["Electronics hardware","PCB design considerations, component selection and hardware bring-up."],
+ ["Communication & connectivity","UART, SPI, I²C, CAN, wireless links and connected-device design."],
+ ["Product development","Requirements, prototyping, integration, testing and design refinement."]
+];
+---
+<BaseLayout title="Engineering Resources | Apexion Electronics" description="Explore engineering topics relevant to embedded systems, electronics hardware, communication and product development.">
+<section class="page-hero"><div class="container"><div class="breadcrumb">Home / Resources</div><span class="eyebrow">Engineering knowledge</span><h1>Useful thinking for<br/><span style="color:#e0bd75">better products.</span></h1><p>Explore the engineering disciplines that shape reliable electronic products. For a discussion around a specific technical requirement, connect with our team.</p></div></section>
+<section class="section soft-section"><div class="container"><div class="section-head"><span class="eyebrow">Explore topics</span><h2>Engineering areas worth thinking through.</h2><p>These topic guides outline common considerations. They are not substitutes for product-specific requirements, datasheets, testing or regulatory review.</p></div><div class="industry-grid">{topics.map((t)=><article class="industry-card reveal"><span class="eyebrow">Topic area</span><h3 style="color:var(--navy);margin:10px 0 5px">{t[0]}</h3><p>{t[1]}</p></article>)}</div><div style="margin-top:32px"><a class="btn btn-navy" href="/contact">Discuss an Engineering Question ↗</a></div></div></section>
+</BaseLayout>

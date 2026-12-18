@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 650" fill="none">
+<defs>
+ <linearGradient id="board" x1="180" y1="170" x2="690" y2="500" gradientUnits="userSpaceOnUse"><stop stop-color="#1F6C91"/><stop offset=".48" stop-color="#0D3857"/><stop offset="1" stop-color="#071D33"/></linearGradient>
+ <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#F4D28A"/><stop offset="1" stop-color="#B88735"/></linearGradient>
+ <linearGradient id="chip" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#263C50"/><stop offset="1" stop-color="#08131F"/></linearGradient>
+ <filter id="shadow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="18"/></filter>
+ <filter id="glow" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="7"/></filter>
+</defs>
+<ellipse cx="458" cy="520" rx="315" ry="55" fill="#00A9E9" opacity=".18" filter="url(#shadow)"/>
+<g opacity=".32" stroke="#3EBCE8" stroke-width="1"><path d="M80 430 450 220 830 440"/><path d="M120 465 450 275 790 470"/><path d="M180 500 450 345 730 505"/><path d="M450 55V570M110 360 800 360"/></g>
+<!-- lower enclosure -->
+<path d="m170 393 280-162 305 176-281 166-304-180Z" fill="#061421" stroke="#B98D43" stroke-width="3"/>
+<path d="m170 393 304 180v35L170 427v-34Z" fill="#0B263D" stroke="#1D6688" stroke-width="2"/>
+<path d="m474 573 281-166v35L474 608v-35Z" fill="#06111D" stroke="#1D6688" stroke-width="2"/>
+<path d="m205 391 246-142 255 147-246 143-255-148Z" fill="url(#board)" stroke="#4DB8D7" stroke-width="3"/>
+<!-- copper traces -->
+<g stroke="url(#gold)" stroke-width="3" opacity=".9"><path d="m250 386 95-55 55 32 75-43 80 46"/><path d="m286 423 80-46 43 25 70-40 110 64"/><path d="m360 464 75-43 45 26 80-46"/><path d="m500 275 0 35 50 29"/><path d="m330 350-30-17v-32"/><path d="m610 407 45 26v34"/></g>
+<!-- components -->
+<g><path d="m355 345 94-54 101 58-95 55-100-59Z" fill="#06111E" stroke="#E0B85E" stroke-width="3"/><path d="m355 345v47l100 59v-47l-100-59Z" fill="#0B2336"/><path d="m455 404 95-55v45l-95 57v-47Z" fill="#06111E"/><path d="m382 348 66-38 72 42-67 39-71-43Z" fill="url(#chip)" stroke="#5C7180" stroke-width="2"/><path d="m399 350 49-28 51 30-50 29-50-31Z" fill="#102D46" stroke="#49B7E0" stroke-width="2"/><text x="450" y="357" fill="#E4BC68" font-size="16" font-family="Arial" text-anchor="middle" font-weight="bold">APEX</text></g>
+<!-- connectors -->
+<g fill="#C7D3D9" stroke="#6D8493" stroke-width="2"><path d="m242 360 45-26 30 18-45 27-30-19Z"/><path d="m242 360v25l30 18v-24l-30-19Z" fill="#536A79"/><path d="m272 379 45-27v25l-45 26v-24Z" fill="#8EA0A9"/><path d="m584 384 36-21 39 23-36 21-39-23Z"/><path d="m584 384v29l39 23v-30l-39-22Z" fill="#536A79"/><path d="m623 406 36-20v29l-36 21v-30Z" fill="#8EA0A9"/></g>
+<!-- top enclosure floating -->
+<g transform="translate(0 -95)"><path d="m230 270 220-128 247 143-222 129-245-144Z" fill="#0A2A43" stroke="#D2A34F" stroke-width="3"/><path d="m230 270v25l245 145v-26L230 270Z" fill="#061A2B"/><path d="m475 414 222-129v25L475 440v-26Z" fill="#071827"/><path d="m260 269 190-110 211 122-190 110-211-122Z" fill="#123D5A" stroke="#287EA2" stroke-width="2"/><path d="m365 251 85-49 90 52-85 49-90-52Z" fill="#09243A" stroke="#D2A34F" stroke-width="2"/><text x="450" y="260" fill="#F0D18E" font-family="Arial" font-size="22" font-weight="bold" text-anchor="middle">APEXION</text><g fill="#D9B66B"><circle cx="248" cy="271" r="7"/><circle cx="450" cy="155" r="7"/><circle cx="677" cy="285" r="7"/><circle cx="475" cy="411" r="7"/></g></g>
+<!-- callout lines -->
+<g stroke="#E0B45E" stroke-width="2"><path d="m550 242 110-75h92"/><path d="m620 390 115-3h45"/><path d="m300 310  -85-65h-60"/></g>
+<g fill="#F1D28E"><circle cx="550" cy="242" r="5"/><circle cx="620" cy="390" r="5"/><circle cx="300" cy="310" r="5"/></g>
+<!-- small status lights -->
+<g fill="#4FC9EF" filter="url(#glow)"><circle cx="330" cy="435" r="5"/><circle cx="555" cy="470" r="5"/><circle cx="640" cy="420" r="4"/></g>
+<g fill="#4FC9EF"><circle cx="330" cy="435" r="3"/><circle cx="555" cy="470" r="3"/><circle cx="640" cy="420" r="3"/></g>
+</svg>

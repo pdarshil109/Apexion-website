@@ -1,0 +1,45 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+<BaseLayout title="Contact Apexion Electronics | Start an Engineering Project" description="Contact Apexion Electronics in Anand, Gujarat to discuss embedded systems, firmware, PCB, IoT and product engineering requirements.">
+<section class="page-hero"><div class="container"><div class="breadcrumb">Home / Contact</div><span class="eyebrow">Start a conversation</span><h1>Have an idea?<br/><span style="color:#e0bd75">Let's engineer it together.</span></h1><p>Tell us what you're building, where you are in the development journey and what engineering support you're looking for.</p></div></section>
+<section class="section soft-section"><div class="container contact-grid">
+<div class="form-card"><span class="eyebrow">Project enquiry</span><h2 style="color:var(--navy);margin:10px 0 8px">Tell us about your project.</h2><p style="color:var(--muted);margin:0 0 24px">Share a few details and your email application will open with a prepared enquiry. No information is sent until you choose to send it.</p>
+<form id="project-form" class="form-grid">
+<div class="field"><label for="name">Full name *</label><input id="name" name="name" autocomplete="name" required placeholder="Your name"/></div>
+<div class="field"><label for="email">Work email *</label><input id="email" name="email" type="email" autocomplete="email" required placeholder="name@company.com"/></div>
+<div class="field"><label for="company">Company</label><input id="company" name="company" autocomplete="organization" placeholder="Company name"/></div>
+<div class="field"><label for="country">Country</label><input id="country" name="country" autocomplete="country-name" placeholder="Country"/></div>
+<div class="field"><label for="category">Project category *</label><select id="category" name="category" required><option value="">Select a category</option><option>Embedded Systems</option><option>Firmware Development</option><option>PCB & Hardware</option><option>IoT Development</option><option>Mechanical Design</option><option>End-to-End Product Development</option><option>Other</option></select></div>
+<div class="field"><label for="stage">Development stage</label><select id="stage" name="stage"><option value="">Select current stage</option><option>Idea / Concept</option><option>Requirements defined</option><option>Design in progress</option><option>Prototype required</option><option>Existing product improvement</option><option>Production support</option></select></div>
+<div class="field full"><label for="details">Project requirements *</label><textarea id="details" name="details" required placeholder="Describe your product, technical requirements, interfaces, timeline or engineering challenge..."></textarea></div>
+<div class="field full"><button class="btn btn-gold" type="submit">Prepare Project Enquiry ↗</button><p class="form-note">This form opens your default email application addressed to info@apexionelectronics.com. Please review and send the message there.</p><p id="form-status" class="form-note" role="status" aria-live="polite"></p></div>
+</form></div>
+<aside class="contact-list">
+<div class="info-card"><span class="eyebrow">Contact details</span><h2 style="color:var(--navy);margin:10px 0 24px">Talk to Apexion.</h2>
+<div class="contact-list">
+<div class="contact-item"><b>Location</b><span>Anand, Gujarat, India</span></div>
+<div class="contact-item"><b>Email</b><a href="mailto:info@apexionelectronics.com">info@apexionelectronics.com</a></div>
+<div class="contact-item"><b>Phone</b><a href="tel:+918347833303">+91 83478 33303</a><br/><a href="tel:+918347633303">+91 83476 33303</a></div>
+</div></div>
+<div class="info-card"><span class="eyebrow">Useful before contacting</span><h3 style="color:var(--navy)">What helps us get started?</h3><ul class="check-list"><li>A short description of the product or problem</li><li>Known hardware, firmware or connectivity requirements</li><li>Current development stage and target timeline</li><li>Any public or shareable reference documents</li></ul></div>
+</aside>
+</div></section>
+<script>
+ const form = document.querySelector<HTMLFormElement>("#project-form");
+ form?.addEventListener("submit", (event) => {
+   event.preventDefault();
+   if (!form.reportValidity()) return;
+   const data = new FormData(form);
+   const subject = `Project enquiry — ${String(data.get("category"))}`;
+   const body = [
+     `Name: ${data.get("name")}`,`Email: ${data.get("email")}`,`Company: ${data.get("company") || "Not provided"}`,
+     `Country: ${data.get("country") || "Not provided"}`,`Category: ${data.get("category")}`,`Stage: ${data.get("stage") || "Not provided"}`,
+     "", "Project requirements:", String(data.get("details"))
+   ].join("\\n");
+   const status = document.querySelector<HTMLElement>("#form-status");
+   if (status) status.textContent = "Your email application should open with the enquiry details. Review and send the message to complete submission.";
+   window.location.href = `mailto:info@apexionelectronics.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+ });
+</script>
+</BaseLayout>

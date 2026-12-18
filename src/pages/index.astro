@@ -1,0 +1,95 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+const capabilities = [
+  {icon:"⌘",title:"Embedded Systems",desc:"Microcontroller-based product development and hardware–software integration."},
+  {icon:"</>",title:"Firmware Development",desc:"Reliable embedded C/C++, drivers, communication and application firmware."},
+  {icon:"▱",title:"PCB & Hardware Design",desc:"Electronics design, schematic development, PCB layout and hardware bring-up."},
+  {icon:"⌁",title:"IoT Development",desc:"Connected devices, sensors, wireless communication and cloud integration."},
+  {icon:"◇",title:"Mechanical Design",desc:"Product enclosure design and mechanical-electronics integration."},
+  {icon:"↗",title:"Product Engineering",desc:"Coordinated support from product concept through prototype and validation."}
+];
+const process = [
+  ["01","Understand","Define the product goals, requirements and engineering constraints."],
+  ["02","Architect","Shape the system architecture and technical approach."],
+  ["03","Develop","Design hardware, firmware and product interfaces."],
+  ["04","Prototype","Integrate components and bring the concept to life."],
+  ["05","Validate","Test, debug and refine the product against its requirements."],
+  ["06","Support","Prepare for the next stage of production and deployment."]
+];
+---
+<BaseLayout title="Apexion Electronics | We Engineer Ideas Into Real-World Products" description="Apexion Electronics provides embedded systems, firmware, PCB, IoT and product engineering capabilities from concept through prototype and validation.">
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <div class="hero-kicker">Embedded · Hardware · Firmware · IoT · Product Engineering</div>
+        <h1>We Engineer Ideas Into <span>Real-World Products.</span></h1>
+        <p>End-to-end product development in electronics — bringing hardware, firmware and connected technologies together from concept and design to prototype and validation.</p>
+        <div class="hero-actions"><a class="btn btn-gold" href="/contact">Start a Project <span>↗</span></a><a class="btn btn-outline" href="/services">Explore Our Capabilities <span>→</span></a></div>
+        <div class="hero-proof">
+          <div class="proof-item"><span class="proof-icon">⌘</span><span>Hardware + firmware<br/>under one roof</span></div>
+          <div class="proof-item"><span class="proof-icon">◎</span><span>Prototype-led<br/>engineering</span></div>
+          <div class="proof-item"><span class="proof-icon">↗</span><span>India & global<br/>project enquiries</span></div>
+        </div>
+      </div>
+      <div class="hero-art">
+        <img src="/visuals/pcb-hero.svg" alt="Illustrative exploded electronics assembly showing PCB, microcontroller and enclosure layers" fetchpriority="high"/>
+        <div class="art-label one">Hardware architecture</div><div class="art-label two">Embedded firmware</div><div class="art-label three">Connected products</div>
+      </div>
+    </div>
+  </section>
+  <div class="container capability-rail">
+    <div class="capability-grid">
+      {capabilities.map((item)=><div class="capability"><span class="symbol">{item.icon}</span><strong>{item.title}</strong><small>{item.desc}</small></div>)}
+    </div>
+  </div>
+  <section class="section light-section">
+    <div class="container split">
+      <div class="split-copy reveal">
+        <span class="eyebrow">Engineering partner</span>
+        <h2>From a first concept to a product that works in the real world.</h2>
+        <p>Successful electronic products need more than a circuit or a line of code. They need thoughtful system design, reliable hardware, well-structured firmware and careful integration.</p>
+        <p>Apexion brings these engineering disciplines together to help turn product requirements into practical solutions.</p>
+        <ul class="check-list"><li>Hardware and firmware considered together</li><li>Engineering decisions grounded in product requirements</li><li>Prototype, integration and validation support</li></ul>
+        <a class="text-link" href="/about">Discover Apexion <span>→</span></a>
+      </div>
+      <div class="split-visual reveal"><img src="/visuals/pcb-hero.svg" alt="Technical illustration of an electronics product assembly"/></div>
+    </div>
+  </section>
+  <section class="section soft-section">
+    <div class="container">
+      <div class="section-head center reveal"><span class="eyebrow">What we do</span><h2>Engineering capabilities, connected.</h2><p>Bring the right disciplines together for your next electronics or connected-product challenge.</p></div>
+      <div class="service-grid">
+        {capabilities.map((item)=><article class="service-card reveal"><div class="service-icon">{item.icon}</div><h3>{item.title}</h3><p>{item.desc}</p><a href="/services">Explore capability →</a></article>)}
+      </div>
+      <div style="text-align:center;margin-top:34px"><a class="btn btn-navy" href="/services">View All Services <span>→</span></a></div>
+    </div>
+  </section>
+  <section class="section light-section">
+    <div class="container">
+      <div class="section-head reveal"><span class="eyebrow">Our approach</span><h2>Good products are engineered step by step.</h2><p>A clear development path helps align requirements, design decisions and validation from the beginning.</p></div>
+      <div class="process-grid">{process.map((item)=><div class="process-step reveal"><b>{item[0]}</b><h3>{item[1]}</h3><p>{item[2]}</p></div>)}</div>
+    </div>
+  </section>
+  <section class="section soft-section">
+    <div class="container">
+      <div class="section-head center reveal"><span class="eyebrow">Where we can contribute</span><h2>Engineering for connected, intelligent products.</h2><p>Explore application areas where embedded electronics and product engineering can create value. Specific industry experience should be confirmed against project references.</p></div>
+      <div class="industry-grid">
+        <div class="industry-card reveal"><strong>Industrial & Automation</strong><p>Control electronics, monitoring, interfaces and connected equipment.</p></div>
+        <div class="industry-card reveal"><strong>IoT & Smart Devices</strong><p>Sensor-based products, wireless connectivity and edge intelligence.</p></div>
+        <div class="industry-card reveal"><strong>Instrumentation</strong><p>Measurement devices, data acquisition and embedded control.</p></div>
+        <div class="industry-card reveal"><strong>Consumer Electronics</strong><p>Embedded products that combine usability, hardware and firmware.</p></div>
+        <div class="industry-card reveal"><strong>Medical & Wellness Devices</strong><p>Product engineering opportunities subject to applicable regulatory requirements.</p></div>
+        <div class="industry-card reveal"><strong>Custom Product Development</strong><p>Purpose-built electronics for unique customer requirements.</p></div>
+      </div>
+      <div style="text-align:center;margin-top:30px"><a class="text-link" href="/industries">Explore application areas →</a></div>
+    </div>
+  </section>
+  <section class="section light-section">
+    <div class="container">
+      <div class="section-head reveal"><span class="eyebrow">Technology landscape</span><h2>Tools and technologies for modern embedded products.</h2><p>Technology selection depends on product requirements, lifecycle, cost, power and connectivity constraints.</p></div>
+      <div class="tech-strip reveal">{["ARM / Cortex-M","STM32","ESP32","AVR","Embedded C / C++","RTOS","UART · SPI · I²C","CAN","BLE · Wi-Fi","LoRa"].map((t)=><span class="tech-chip">{t}</span>)}</div>
+      <p class="project-note">Technology names indicate areas of engineering familiarity and should be aligned with the team's verified project experience before publication.</p>
+    </div>
+  </section>
+  <section class="cta-band"><div class="container cta-inner"><div><span class="eyebrow">Have a product in mind?</span><h2>Let's engineer it together.</h2><p>Share your idea, product requirements or engineering challenge. Start a conversation with the Apexion team.</p></div><a class="btn btn-gold" href="/contact">Discuss Your Project <span>↗</span></a></div></section>
+</BaseLayout>
