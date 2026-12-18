@@ -29,3 +29,13 @@ npm run build
 npm run dev
 ```
 Resolve any environment-specific dependency or build errors before deployment.
+
+## Premium visual upgrade (latest pass)
+- Design system refreshed in `src/styles/global.css` with the same navy and gold tokens and the same class names, so every page inherits the upgrade without content changes.
+- Typography: Manrope for display headings and Inter for body text (loaded from Google Fonts in `BaseLayout.astro`).
+- Home hero: animated aurora backdrop, slowly rotating orbit ring, staggered entrance animation, and a 3D-tilting illustration with depth-layered labels that follows the pointer.
+- Cards: cursor-following gold spotlight, lift on hover, staggered scroll reveals.
+- Header: glass effect that tightens on scroll; keyboard skip link added.
+- Motion respects `prefers-reduced-motion`; pointer effects are only enabled on fine-pointer devices.
+- Content, links, the contact form's mailto behaviour and the logo are unchanged.
+- Starter components in `src/components/` and `src/sections/` (for example `HeroSlider`, `Welcome`, `TestimonialCard`) are not used by any page. They include stock or placeholder content and can be deleted before launch.

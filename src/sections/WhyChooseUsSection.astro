@@ -1,0 +1,53 @@
+---
+const features = [
+  {
+    title: "9–10 Years Experience",
+    description: "Proven track record in delivering complex embedded systems and hardware projects across multiple industries.",
+    icon: "🎯"
+  },
+  {
+    title: "Full-Stack Engineering",
+    description: "Complete HW + SW capabilities under one roof — PCB design, firmware, software, and mechanical integration.",
+    icon: "🔧"
+  },
+  {
+    title: "Quality-Focused Development",
+    description: "Rigorous testing, code reviews, and industry-standard practices ensure reliable, production-ready solutions.",
+    icon: "✅"
+  },
+  {
+    title: "Innovation-Driven Approach",
+    description: "Leveraging cutting-edge technologies and methodologies to deliver future-proof engineering solutions.",
+    icon: "💡"
+  }
+];
+---
+
+<section class="py-16 md:py-24" style="background: linear-gradient(to bottom right, #f8f9fa, #e9ecef);">
+  <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-12 md:mb-16">
+      <h2 class="text-3xl md:text-4xl lg:text-5xl font-bold mb-4" style="color: #0F1F3D;">
+        Why Choose Apexion
+      </h2>
+      <div class="w-24 h-1 mx-auto mb-4" style="background-color: #D4A656;"></div>
+      <p class="text-lg md:text-xl text-gray-600 max-w-2xl mx-auto">
+        Designs That Don't Just Look Good — They Work Hard.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 md:gap-10">
+      {features.map((feature) => (
+        <div class="bg-white rounded-lg shadow-md hover:shadow-xl transition-shadow duration-300 p-6 md:p-8 text-center">
+          <div class="text-5xl mb-4">{feature.icon}</div>
+          <h3 class="text-xl md:text-2xl font-semibold mb-3" style="color: #0F1F3D;">
+            {feature.title}
+          </h3>
+          <p class="text-gray-600 leading-relaxed">
+            {feature.description}
+          </p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+

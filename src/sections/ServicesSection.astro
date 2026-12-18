@@ -1,0 +1,73 @@
+---
+import ServiceCard from '../components/ServiceCard.astro';
+
+const services = [
+  {
+    title: "Embedded Systems Development",
+    description: "Complete embedded systems solutions from architecture design to implementation, delivering reliable and efficient hardware-software integration.",
+    icon: "⚡"
+  },
+  {
+    title: "Firmware Architecture & Development",
+    description: "Expert firmware design and development for microcontrollers, ensuring optimal performance, reliability, and maintainability.",
+    icon: "💻"
+  },
+  {
+    title: "PCB Design & Hardware Engineering",
+    description: "Professional PCB design, layout, and hardware engineering services with industry-standard tools and best practices.",
+    icon: "🔌"
+  },
+  {
+    title: "IoT Product Development",
+    description: "End-to-end IoT solutions including sensor integration, connectivity, cloud integration, and mobile applications.",
+    icon: "📡"
+  },
+  {
+    title: "Mechanical Design & Prototype Fabrication",
+    description: "Comprehensive mechanical design services and rapid prototyping to bring your physical product concepts to life.",
+    icon: "🔧"
+  },
+  {
+    title: "Complete End-to-End Product Development",
+    description: "Full product development lifecycle from concept to production, managing all aspects of hardware, firmware, and software integration.",
+    icon: "🚀"
+  }
+];
+---
+
+<section class="py-16 md:py-24 bg-white">
+  <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-12 md:mb-16">
+      <h2 class="text-3xl md:text-4xl lg:text-5xl font-bold mb-4" style="color: #0F1F3D;">
+        Our Services
+      </h2>
+      <div class="w-24 h-1 mx-auto mb-4" style="background-color: #D4A656;"></div>
+      <p class="text-lg md:text-xl text-gray-600 max-w-2xl mx-auto">
+        Engineering Excellence. Innovative Solutions.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+      {services.map((service) => (
+        <ServiceCard 
+          title={service.title}
+          description={service.description}
+          icon={service.icon}
+        />
+      ))}
+    </div>
+
+    <div class="text-center mt-12">
+      <a 
+        href="/services"
+        class="inline-block font-semibold px-8 py-3 rounded-lg transition-all duration-300 hover:shadow-lg"
+        style="background-color: #0F1F3D; color: #D4A656;"
+        onmouseover="this.style.backgroundColor='#1a2f4d'"
+        onmouseout="this.style.backgroundColor='#0F1F3D'"
+      >
+        View All Services
+      </a>
+    </div>
+  </div>
+</section>
+

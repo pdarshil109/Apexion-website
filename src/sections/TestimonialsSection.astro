@@ -1,0 +1,54 @@
+---
+import TestimonialCard from '../components/TestimonialCard.astro';
+
+const testimonials = [
+  {
+    name: "Rajesh Kumar",
+    role: "Founder & CEO",
+    company: "SmartTech Industries",
+    content: "Apexion Electronics transformed our product concept into a production-ready embedded system. Their expertise in firmware and hardware integration is exceptional. The team delivered on time and exceeded our quality expectations.",
+    imageUrl: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&h=200&fit=crop"
+  },
+  {
+    name: "Priya Sharma",
+    role: "Product Development Head",
+    company: "Innovate Solutions Pvt Ltd",
+    content: "Working with Apexion has been a game-changer for our IoT product line. Their full-stack engineering approach saved us significant time and cost. The quality of their PCB design and firmware development is outstanding.",
+    imageUrl: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200&h=200&fit=crop"
+  },
+  {
+    name: "Amit Patel",
+    role: "Technical Director",
+    company: "Advanced Manufacturing Corp",
+    content: "Apexion's end-to-end product development service is exactly what we needed. From initial design to final production, they managed every aspect professionally. Their attention to detail and commitment to quality is remarkable.",
+    imageUrl: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=200&h=200&fit=crop"
+  }
+];
+---
+
+<section class="py-16 md:py-24 bg-white">
+  <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-12 md:mb-16">
+      <h2 class="text-3xl md:text-4xl lg:text-5xl font-bold mb-4" style="color: #0F1F3D;">
+        What Our Clients Say
+      </h2>
+      <div class="w-24 h-1 mx-auto mb-4" style="background-color: #D4A656;"></div>
+      <p class="text-lg md:text-xl text-gray-600 max-w-2xl mx-auto">
+        Trusted by businesses for engineering excellence and innovative solutions
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+      {testimonials.map((testimonial) => (
+        <TestimonialCard 
+          name={testimonial.name}
+          role={testimonial.role}
+          company={testimonial.company}
+          content={testimonial.content}
+          imageUrl={testimonial.imageUrl}
+        />
+      ))}
+    </div>
+  </div>
+</section>
+

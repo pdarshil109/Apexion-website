@@ -32,7 +32,15 @@ const process = [
         </div>
       </div>
       <div class="hero-art">
-        <img src="/visuals/pcb-hero.svg" alt="Illustrative exploded electronics assembly showing PCB, microcontroller and enclosure layers" fetchpriority="high"/>
+        <div class="exploded" role="img" aria-label="Illustrative exploded electronics assembly showing enclosure, PCB and base layers">
+          <div class="layer layer-top"><span class="vent"></span><span class="vent"></span><span class="vent"></span><span class="vent"></span><span class="screw s1"></span><span class="screw s2"></span></div>
+          <div class="layer layer-pcb">
+            <span class="chip main"></span><span class="chip c2"></span><span class="chip c3"></span><span class="chip c4"></span>
+            <span class="header-pins"></span><span class="usb"></span>
+            <span class="mount m1"></span><span class="mount m2"></span>
+          </div>
+          <div class="layer layer-base"><span class="rim"></span></div>
+        </div>
         <div class="art-label one">Hardware architecture</div><div class="art-label two">Embedded firmware</div><div class="art-label three">Connected products</div>
       </div>
     </div>

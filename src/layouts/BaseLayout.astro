@@ -14,6 +14,9 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? "https://apexionelec
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@500;600;700;800&display=swap" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Apexion Electronics" />
     <meta property="og:title" content={title} />
@@ -21,10 +24,15 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? "https://apexionelec
     <title>{title}</title>
   </head>
   <body>
+    <a class="skip-link" href="#main">Skip to content</a>
     <Navbar />
-    <main><slot /></main>
+    <main id="main"><slot /></main>
     <Footer />
     <script>
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+      // Scroll reveal
       const observer = new IntersectionObserver((entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
@@ -34,6 +42,38 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? "https://apexionelec
         });
       }, { threshold: 0.12 });
       document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+
+      // Glass header that tightens once the page has scrolled
+      const header = document.querySelector<HTMLElement>(".site-header");
+      const updateHeader = () => header?.classList.toggle("is-scrolled", window.scrollY > 8);
+      updateHeader();
+      window.addEventListener("scroll", updateHeader, { passive: true });
+
+      if (finePointer && !reduceMotion) {
+        // Cursor spotlight on light cards
+        document.querySelectorAll<HTMLElement>(".service-card, .industry-card, .metric-card, .project-card").forEach((card) => {
+          card.addEventListener("pointermove", (event) => {
+            const rect = card.getBoundingClientRect();
+            card.style.setProperty("--mx", `${event.clientX - rect.left}px`);
+            card.style.setProperty("--my", `${event.clientY - rect.top}px`);
+          });
+        });
+
+        // 3D tilt for the hero illustration
+        document.querySelectorAll<HTMLElement>(".hero-art").forEach((el) => {
+          el.addEventListener("pointermove", (event) => {
+            const rect = el.getBoundingClientRect();
+            const x = (event.clientX - rect.left) / rect.width - 0.5;
+            const y = (event.clientY - rect.top) / rect.height - 0.5;
+            el.style.setProperty("--rx", `${(-y * 9).toFixed(2)}deg`);
+            el.style.setProperty("--ry", `${(x * 12).toFixed(2)}deg`);
+          });
+          el.addEventListener("pointerleave", () => {
+            el.style.setProperty("--rx", "0deg");
+            el.style.setProperty("--ry", "0deg");
+          });
+        });
+      }
     </script>
   </body>
 </html>

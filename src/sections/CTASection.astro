@@ -1,0 +1,51 @@
+---
+interface Props {
+  title?: string;
+  subtitle?: string;
+  primaryButtonText?: string;
+  primaryButtonLink?: string;
+  secondaryButtonText?: string;
+  secondaryButtonLink?: string;
+}
+
+const { 
+  title = "Ready to Start Your Project?",
+  subtitle = "Let's discuss how we can help bring your engineering ideas to life",
+  primaryButtonText = "Get in Touch",
+  primaryButtonLink = "/contact",
+  secondaryButtonText = "View Services",
+  secondaryButtonLink = "/services"
+} = Astro.props;
+---
+
+<section class="py-16 md:py-24" style="background-color: #0F1F3D;">
+  <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center max-w-3xl mx-auto">
+      <h2 class="text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-4 md:mb-6">
+        {title}
+      </h2>
+      <p class="text-lg md:text-xl text-gray-300 mb-8 md:mb-10">
+        {subtitle}
+      </p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <a 
+          href={primaryButtonLink}
+          class="inline-block font-semibold px-8 py-3 md:px-10 md:py-4 rounded-lg transition-all duration-300 text-base md:text-lg hover:shadow-lg"
+          style="background-color: #D4A656; color: #0F1F3D;"
+          onmouseover="this.style.backgroundColor='#E5B867'"
+          onmouseout="this.style.backgroundColor='#D4A656'"
+        >
+          {primaryButtonText}
+        </a>
+        <a 
+          href={secondaryButtonLink}
+          class="inline-block bg-transparent border-2 text-white font-semibold px-8 py-3 md:px-10 md:py-4 rounded-lg transition-colors duration-300 text-base md:text-lg hover:bg-white/10"
+          style="border-color: #D4A656;"
+        >
+          {secondaryButtonText}
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+

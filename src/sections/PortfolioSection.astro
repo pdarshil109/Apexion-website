@@ -1,0 +1,80 @@
+---
+import PortfolioCard from '../components/PortfolioCard.astro';
+
+const portfolioItems = [
+  {
+    title: "Smart Home Automation System",
+    description: "Complete IoT solution for home automation with mobile app integration and cloud connectivity.",
+    imageUrl: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&h=600&fit=crop",
+    category: "IoT"
+  },
+  {
+    title: "Industrial Control Panel",
+    description: "Custom-designed control panel for manufacturing automation with advanced monitoring capabilities.",
+    imageUrl: "https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=800&h=600&fit=crop",
+    category: "Industrial"
+  },
+  {
+    title: "Medical Device Prototype",
+    description: "Innovative medical device with precision sensors and wireless data transmission for healthcare applications.",
+    imageUrl: "https://images.unsplash.com/photo-1582719471384-894fbb16e074?w=800&h=600&fit=crop",
+    category: "Medical"
+  },
+  {
+    title: "Renewable Energy Controller",
+    description: "Advanced controller for solar and wind energy systems with real-time monitoring and optimization.",
+    imageUrl: "https://images.unsplash.com/photo-1509391366360-2e959784a276?w=800&h=600&fit=crop",
+    category: "Energy"
+  },
+  {
+    title: "Automotive Electronics",
+    description: "Embedded systems for automotive applications including safety features and vehicle diagnostics.",
+    imageUrl: "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=800&h=600&fit=crop",
+    category: "Automotive"
+  },
+  {
+    title: "Consumer Electronics Product",
+    description: "Modern consumer electronics device with sleek design and cutting-edge functionality.",
+    imageUrl: "https://images.unsplash.com/photo-1526738549149-8e07eca6c147?w=800&h=600&fit=crop",
+    category: "Consumer"
+  }
+];
+---
+
+<section class="py-16 md:py-24 bg-gray-50">
+  <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-12 md:mb-16">
+      <h2 class="text-3xl md:text-4xl lg:text-5xl font-bold mb-4" style="color: #0F1F3D;">
+        Our Portfolio
+      </h2>
+      <div class="w-24 h-1 mx-auto mb-4" style="background-color: #D4A656;"></div>
+      <p class="text-lg md:text-xl text-gray-600 max-w-2xl mx-auto">
+        Showcasing our successful projects and engineering excellence
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+      {portfolioItems.map((item) => (
+        <PortfolioCard 
+          title={item.title}
+          description={item.description}
+          imageUrl={item.imageUrl}
+          category={item.category}
+        />
+      ))}
+    </div>
+
+    <div class="text-center mt-12">
+      <a 
+        href="/portfolio"
+        class="inline-block font-semibold px-8 py-3 rounded-lg transition-all duration-300 hover:shadow-lg"
+        style="background-color: #0F1F3D; color: #D4A656;"
+        onmouseover="this.style.backgroundColor='#1a2f4d'"
+        onmouseout="this.style.backgroundColor='#0F1F3D'"
+      >
+        View Full Portfolio
+      </a>
+    </div>
+  </div>
+</section>
+
